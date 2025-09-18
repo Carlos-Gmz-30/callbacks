@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tabla de Multiplicar con Callbacks</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2em;
+    }
+
+    input[type="number"] {
+      width: 60px;
+    }
+
+    .resultado {
+      margin-top: 1em;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Tabla de Multiplicar</h1>
+  <form id="formulario">
+    <label for="numero">Número (1-25): </label>
+    <input type="number" id="numero" name="numero" min="1" max="25" required>
+    <button type="submit">Calcular</button>
+  </form>
+  <div class="resultado" id="resultado"></div>
+
+  <script>
+    function generarTabla(numero, callback) {
+      let resultados = [];
+      let i = 1;
+      function next() {
+        if (i <= numero) {
+          resultados.push(`${numero} x ${i} = ${numero * i}`);
+          i++;
+          setTimeout(next, 0);
+        } else {
+          callback(resultados);
+        }
+      }
+      next();
+    }
+
+    document.getElementById('formulario').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const valor = parseInt(document.getElementById('numero').value, 10);
+      const resultadoDiv = document.getElementById('resultado');
+      resultadoDiv.innerHTML = "Calculando...";
+      generarTabla(valor, function (resultados) {
+        resultadoDiv.innerHTML = resultados.map(linea => `<div>${linea}</div>`).join('');
+      });
+    });
+  </script>
+</body>
+
+</html>
